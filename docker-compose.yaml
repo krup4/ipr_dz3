@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT}:8000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - counter-data:/data
+
+volumes:
+  counter-data:

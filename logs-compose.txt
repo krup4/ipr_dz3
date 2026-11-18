@@ -1,0 +1,35 @@
+$ cp .env.example .env
+
+$ docker compose up -d
+
+$ curl -fsS http://127.0.0.1:8080/
+{"greeting": "hello", "count": 0, "hostname": "74143b634e91", "storage": "sqlite"}
+
+$ curl -fsS -X POST http://127.0.0.1:8080/increment
+{"greeting": "hello", "count": 1, "hostname": "74143b634e91", "storage": "sqlite"}
+
+$ curl -fsS -X POST http://127.0.0.1:8080/increment
+{"greeting": "hello", "count": 2, "hostname": "74143b634e91", "storage": "sqlite"}
+
+$ docker compose down
+Container ipr_dz3-app-1 Stopping 
+ Container ipr_dz3-app-1 Stopped 
+ Container ipr_dz3-app-1 Removing 
+ Container ipr_dz3-app-1 Removed 
+ Network ipr_dz3_default Removing 
+ Network ipr_dz3_default Removed
+
+$ docker compose up -d
+Network ipr_dz3_default Creating 
+ Network ipr_dz3_default Created 
+ Container ipr_dz3-app-1 Creating 
+ Container ipr_dz3-app-1 Created 
+ Container ipr_dz3-app-1 Starting 
+ Container ipr_dz3-app-1 Started
+
+$ curl -fsS http://127.0.0.1:8080/
+{"greeting": "hello", "count": 2, "hostname": "ee8fe1406165", "storage": "sqlite"}
+
+$ docker compose logs
+app-1  | 2026-11-18 20:16:47,044 listening port=8000 storage=sqlite
+app-1  | 2026-11-18 20:16:48,051 http 192.168.65.1 "GET / HTTP/1.1" 200 -
