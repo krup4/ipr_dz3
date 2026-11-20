@@ -1,0 +1,97 @@
+$ docker compose up -d
+Container ipr_dz3-app-1 Running
+ Container ipr_dz3-redis-1 Running
+ Container ipr_dz3-redis-1 Waiting
+ Container ipr_dz3-redis-1 Healthy
+
+$ docker compose ps
+NAME              IMAGE              COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+ipr_dz3-app-1     ipr_dz3-app        "python app.py"          app       8 minutes ago   Up 8 minutes (healthy)   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+ipr_dz3-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     8 minutes ago   Up 8 minutes (healthy)   6379/tcp
+
+$ curl -fsS http://127.0.0.1:8080/
+{"greeting": "hello", "count": 6, "hostname": "0162b12eb4e3", "storage": "redis"}
+
+$ curl -fsS -X POST http://127.0.0.1:8080/increment
+{"greeting": "hello", "count": 7, "hostname": "0162b12eb4e3", "storage": "redis"}
+
+$ curl -fsS -X POST http://127.0.0.1:8080/increment
+{"greeting": "hello", "count": 8, "hostname": "0162b12eb4e3", "storage": "redis"}
+
+$ docker compose down
+Container ipr_dz3-app-1 Stopping
+ Container ipr_dz3-app-1 Stopped
+ Container ipr_dz3-app-1 Removing
+ Container ipr_dz3-app-1 Removed
+ Container ipr_dz3-redis-1 Stopping
+ Container ipr_dz3-redis-1 Stopped
+ Container ipr_dz3-redis-1 Removing
+ Container ipr_dz3-redis-1 Removed
+ Network ipr_dz3_default Removing
+ Network ipr_dz3_default Removed
+
+$ docker compose up -d
+Network ipr_dz3_default Creating
+ Network ipr_dz3_default Created
+ Container ipr_dz3-redis-1 Creating
+ Container ipr_dz3-redis-1 Created
+ Container ipr_dz3-app-1 Creating
+ Container ipr_dz3-app-1 Created
+ Container ipr_dz3-redis-1 Starting
+ Container ipr_dz3-redis-1 Started
+ Container ipr_dz3-redis-1 Waiting
+ Container ipr_dz3-redis-1 Healthy
+ Container ipr_dz3-app-1 Starting
+ Container ipr_dz3-app-1 Started
+
+$ curl -fsS http://127.0.0.1:8080/
+{"greeting": "hello", "count": 8, "hostname": "bbd1e1d07999", "storage": "redis"}
+
+$ docker compose stop redis
+Container ipr_dz3-redis-1 Stopping
+ Container ipr_dz3-redis-1 Stopped
+
+$ curl -i http://127.0.0.1:8080/healthz
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Fri, 20 Nov 2026 08:49:54 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 19
+Cache-Control: no-store
+
+{"status": "alive"}
+
+$ curl -i http://127.0.0.1:8080/readyz
+HTTP/1.0 503 Service Unavailable
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Fri, 20 Nov 2026 08:49:58 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+Cache-Control: no-store
+
+{"error": "storage_unavailable"}
+
+$ curl -i -X POST http://127.0.0.1:8080/increment
+HTTP/1.0 503 Service Unavailable
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Fri, 20 Nov 2026 08:50:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+Cache-Control: no-store
+
+{"error": "storage_unavailable"}
+
+$ docker compose start redis
+Container ipr_dz3-redis-1 Starting
+ Container ipr_dz3-redis-1 Started
+
+$ docker compose ps
+NAME              IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+ipr_dz3-app-1     ipr_dz3-app        "python app.py"          app       16 seconds ago   Up 12 seconds (healthy)   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+ipr_dz3-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     16 seconds ago   Up 2 seconds (healthy)    6379/tcp
+
+$ curl -fsS http://127.0.0.1:8080/
+{"greeting": "hello", "count": 8, "hostname": "bbd1e1d07999", "storage": "redis"}
+
+$ curl -fsS -X POST http://127.0.0.1:8080/increment
+{"greeting": "hello", "count": 9, "hostname": "bbd1e1d07999", "storage": "redis"}
