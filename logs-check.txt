@@ -1,0 +1,217 @@
+$ python3 scripts/check.py
+Проект: redis-check-c273910bcfd9
+ Image redis-check-c273910bcfd9-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 568B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 198B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 4.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 45B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 94B done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#7 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 done
+#7 DONE 0.0s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] RUN pip install -r requirements.txt
+#9 CACHED
+
+#10 [3/5] COPY app/requirements.txt .
+#10 CACHED
+
+#11 [5/5] COPY app/app.py .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:5a41aaac954dee9ddcd7425f497912912358308e5d4f84641a0aa3df8eb6b1f9 done
+#12 exporting config sha256:a05a133b6a0c85d10aa5e55a023d914b50bbf69ce981bcabd5d53c483de5c285 done
+#12 exporting attestation manifest sha256:0f5ee04b449b44e96e9721a6940773ddb5dac655955460dbb9820bbd38074c04 done
+#12 exporting manifest list sha256:f3f3f276bc116782c89885c663a260e0885cb826fefe11a32c7b2bd7ecc89ff0 done
+#12 naming to docker.io/library/redis-check-c273910bcfd9-app:latest done
+#12 unpacking to docker.io/library/redis-check-c273910bcfd9-app:latest done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image redis-check-c273910bcfd9-app Built
+ Network redis-check-c273910bcfd9_default Creating
+ Network redis-check-c273910bcfd9_default Created
+ Volume redis-check-c273910bcfd9_redis-data Creating
+ Volume redis-check-c273910bcfd9_redis-data Created
+ Container redis-check-c273910bcfd9-redis-1 Creating
+ Container redis-check-c273910bcfd9-redis-1 Created
+ Container redis-check-c273910bcfd9-app-1 Creating
+ Container redis-check-c273910bcfd9-app-1 Created
+ Container redis-check-c273910bcfd9-redis-1 Starting
+ Container redis-check-c273910bcfd9-redis-1 Started
+ Container redis-check-c273910bcfd9-redis-1 Waiting
+ Container redis-check-c273910bcfd9-redis-1 Healthy
+ Container redis-check-c273910bcfd9-app-1 Starting
+ Container redis-check-c273910bcfd9-app-1 Started
+ Container redis-check-c273910bcfd9-redis-1 Waiting
+ Container redis-check-c273910bcfd9-app-1 Waiting
+ Container redis-check-c273910bcfd9-redis-1 Healthy
+ Container redis-check-c273910bcfd9-app-1 Healthy
+count: 10
+ Container redis-check-c273910bcfd9-app-1 Recreate
+ Container redis-check-c273910bcfd9-app-1 Recreated
+ Container redis-check-c273910bcfd9-app-1 Starting
+ Container redis-check-c273910bcfd9-app-1 Started
+ Container redis-check-c273910bcfd9-app-1 Waiting
+ Container redis-check-c273910bcfd9-app-1 Healthy
+after restart app count: 10
+ Container redis-check-c273910bcfd9-redis-1 Stopping
+ Container redis-check-c273910bcfd9-redis-1 Stopped
+without redis: healthz=200, readyz=503, POST increment=503
+ Container redis-check-c273910bcfd9-redis-1 Starting
+ Container redis-check-c273910bcfd9-redis-1 Started
+ Container redis-check-c273910bcfd9-redis-1 Waiting
+ Container redis-check-c273910bcfd9-redis-1 Healthy
+after restart redis: GET 10, POST 11
+ Container redis-check-c273910bcfd9-app-1 Stopping
+ Container redis-check-c273910bcfd9-app-1 Stopped
+ Container redis-check-c273910bcfd9-redis-1 Stopping
+ Container redis-check-c273910bcfd9-redis-1 Stopped
+ Container redis-check-c273910bcfd9-redis-run-0aa6477824df Creating
+ Container redis-check-c273910bcfd9-redis-run-0aa6477824df Created
+backup was saved: backups/redis-check-c273910bcfd9.tar.gz
+ Container redis-check-c273910bcfd9-app-1 Stopping
+ Container redis-check-c273910bcfd9-app-1 Stopped
+ Container redis-check-c273910bcfd9-app-1 Removing
+ Container redis-check-c273910bcfd9-app-1 Removed
+ Container redis-check-c273910bcfd9-redis-1 Stopping
+ Container redis-check-c273910bcfd9-redis-1 Stopped
+ Container redis-check-c273910bcfd9-redis-1 Removing
+ Container redis-check-c273910bcfd9-redis-1 Removed
+ Network redis-check-c273910bcfd9_default Removing
+ Volume redis-check-c273910bcfd9_redis-data Removing
+ Volume redis-check-c273910bcfd9_redis-data Removed
+ Network redis-check-c273910bcfd9_default Removed
+success
+
+$ python3 scripts/check.py
+Проект: redis-check-bbc069ebb7c7
+ Image redis-check-bbc069ebb7c7-app Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 568B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 198B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 45B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 94B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#6 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [4/5] RUN pip install -r requirements.txt
+#8 CACHED
+
+#9 [3/5] COPY app/requirements.txt .
+#9 CACHED
+
+#10 [5/5] COPY app/app.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:250450422d4d29f6ca9f54f720ed79229663f96648680c3572d1835c06b72d03 done
+#11 exporting config sha256:f4f59e325e7a133cd0c84b8d2a8aed47f1bce441bd33ab26c4249a987f113b0d done
+#11 exporting attestation manifest sha256:7f5eaae2a4c54775dd0079dc54fcbff1de0bb7cea3e74e6ba5edb25520e8ab4a done
+#11 exporting manifest list sha256:9ab6da6b20b2cefbef0c709389247dbcd7a791f126c88c02e85de0aa33c9e0c2 done
+#11 naming to docker.io/library/redis-check-bbc069ebb7c7-app:latest done
+#11 unpacking to docker.io/library/redis-check-bbc069ebb7c7-app:latest done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image redis-check-bbc069ebb7c7-app Built
+ Network redis-check-bbc069ebb7c7_default Creating
+ Network redis-check-bbc069ebb7c7_default Created
+ Volume redis-check-bbc069ebb7c7_redis-data Creating
+ Volume redis-check-bbc069ebb7c7_redis-data Created
+ Container redis-check-bbc069ebb7c7-redis-1 Creating
+ Container redis-check-bbc069ebb7c7-redis-1 Created
+ Container redis-check-bbc069ebb7c7-app-1 Creating
+ Container redis-check-bbc069ebb7c7-app-1 Created
+ Container redis-check-bbc069ebb7c7-redis-1 Starting
+ Container redis-check-bbc069ebb7c7-redis-1 Started
+ Container redis-check-bbc069ebb7c7-redis-1 Waiting
+ Container redis-check-bbc069ebb7c7-redis-1 Healthy
+ Container redis-check-bbc069ebb7c7-app-1 Starting
+ Container redis-check-bbc069ebb7c7-app-1 Started
+ Container redis-check-bbc069ebb7c7-app-1 Waiting
+ Container redis-check-bbc069ebb7c7-redis-1 Waiting
+ Container redis-check-bbc069ebb7c7-redis-1 Healthy
+ Container redis-check-bbc069ebb7c7-app-1 Healthy
+count: 10
+ Container redis-check-bbc069ebb7c7-app-1 Recreate
+ Container redis-check-bbc069ebb7c7-app-1 Recreated
+ Container redis-check-bbc069ebb7c7-app-1 Starting
+ Container redis-check-bbc069ebb7c7-app-1 Started
+ Container redis-check-bbc069ebb7c7-app-1 Waiting
+ Container redis-check-bbc069ebb7c7-app-1 Healthy
+after restart app count: 10
+ Container redis-check-bbc069ebb7c7-redis-1 Stopping
+ Container redis-check-bbc069ebb7c7-redis-1 Stopped
+without redis: healthz=200, readyz=503, POST increment=503
+ Container redis-check-bbc069ebb7c7-redis-1 Starting
+ Container redis-check-bbc069ebb7c7-redis-1 Started
+ Container redis-check-bbc069ebb7c7-redis-1 Waiting
+ Container redis-check-bbc069ebb7c7-redis-1 Healthy
+after restart redis: GET 10, POST 11
+ Container redis-check-bbc069ebb7c7-app-1 Stopping
+ Container redis-check-bbc069ebb7c7-app-1 Stopped
+ Container redis-check-bbc069ebb7c7-redis-1 Stopping
+ Container redis-check-bbc069ebb7c7-redis-1 Stopped
+ Container redis-check-bbc069ebb7c7-redis-run-c6fc58c8fde9 Creating
+ Container redis-check-bbc069ebb7c7-redis-run-c6fc58c8fde9 Created
+backup was saved: backups/redis-check-bbc069ebb7c7.tar.gz
+ Container redis-check-bbc069ebb7c7-app-1 Stopping
+ Container redis-check-bbc069ebb7c7-app-1 Stopped
+ Container redis-check-bbc069ebb7c7-app-1 Removing
+ Container redis-check-bbc069ebb7c7-app-1 Removed
+ Container redis-check-bbc069ebb7c7-redis-1 Stopping
+ Container redis-check-bbc069ebb7c7-redis-1 Stopped
+ Container redis-check-bbc069ebb7c7-redis-1 Removing
+ Container redis-check-bbc069ebb7c7-redis-1 Removed
+ Network redis-check-bbc069ebb7c7_default Removing
+ Volume redis-check-bbc069ebb7c7_redis-data Removing
+ Volume redis-check-bbc069ebb7c7_redis-data Removed
+ Network redis-check-bbc069ebb7c7_default Removed
+success

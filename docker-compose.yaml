@@ -1,9 +1,13 @@
 services:
   app:
     build: .
+    user: "1000:1000"
+    read_only: true
+    mem_limit: 256m
+    cpus: 1.0
     ports:
       - "${HOST_PORT}:8000"
-    env_file: .env
+    env_file: ${APP_ENV_FILE:-.env}
     depends_on:
       redis:
         condition: service_healthy
